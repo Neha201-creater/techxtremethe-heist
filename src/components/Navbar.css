@@ -1,0 +1,298 @@
+/* ================================================================
+   NAVBAR — Wooden Hanging Boards
+   Pixel-perfect match to reference image
+================================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 1rem;
+  pointer-events: none;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+.navbar--scrolled {
+  background: rgba(6, 2, 0, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Board Row ─────────────────────────────────────────────── */
+.navbar__boards {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.nav-link {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(.34,1.56,.64,1);
+}
+.nav-link:hover { transform: translateY(6px) rotate(-1.5deg); }
+
+/* ── Chain assembly ────────────────────────────────────────── */
+.board-chains {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 10px;
+  gap: 0;
+}
+.chain-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.chain-link {
+  width: 7px;
+  height: 10px;
+  background: linear-gradient(90deg,
+    #c0c0c0 0%,
+    #f0f0f0 35%,
+    #a0a0a0 55%,
+    #d0d0d0 80%,
+    #808080 100%
+  );
+  border: 1px solid #606060;
+  border-radius: 2px;
+  margin: 0.5px 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* ── Wooden Board ──────────────────────────────────────────── */
+.nav-board {
+  position: relative;
+  min-width: 86px;
+  padding: 7px 12px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* Realistic wood gradient — warm brown matching reference */
+  background:
+    /* Wood grain texture */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.04) 3px,
+      rgba(0,0,0,0.04) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 15px,
+      rgba(255,200,100,0.06) 15px,
+      rgba(255,200,100,0.06) 17px
+    ),
+    linear-gradient(180deg,
+      #c68b3a 0%,
+      #a86e22 20%,
+      #8b5510 45%,
+      #9d6520 65%,
+      #7a4408 85%,
+      #6b3a05 100%
+    );
+
+  border: 3px solid #2d1200;
+  border-radius: 5px;
+  box-shadow:
+    /* Top bevel highlight */
+    inset 0  2px 0 rgba(230,170,70,0.5),
+    inset 0 -2px 0 rgba(0,0,0,0.5),
+    inset  2px 0 0 rgba(200,140,50,0.3),
+    inset -2px 0 0 rgba(0,0,0,0.3),
+    /* Outer shadow */
+    0 5px 15px rgba(0,0,0,0.65),
+    0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Inner border frame */
+.nav-board::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid rgba(220,160,60,0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Grain overlay */
+.board-grain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    87deg,
+    transparent 0%,
+    transparent 92%,
+    rgba(0,0,0,0.06) 93%,
+    transparent 94%
+  );
+  pointer-events: none;
+}
+
+/* Hover glow */
+.nav-link:hover .nav-board {
+  border-color: #c47c0a;
+  box-shadow:
+    inset 0  2px 0 rgba(255,190,70,0.6),
+    inset 0 -2px 0 rgba(0,0,0,0.5),
+    0 8px 24px rgba(0,0,0,0.75),
+    0 0 20px rgba(197,124,10,0.55);
+}
+
+/* Active board — slightly lighter/brighter */
+.nav-board--active {
+  background:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(0,0,0,0.03) 3px, rgba(0,0,0,0.03) 4px),
+    linear-gradient(180deg,
+      #d4994a 0%,
+      #b87c2e 20%,
+      #9e6618 45%,
+      #ae7428 65%,
+      #8a5214 85%,
+      #784810 100%
+    );
+  border-color: #e8a020;
+  box-shadow:
+    inset 0  2px 0 rgba(255,210,80,0.6),
+    inset 0 -2px 0 rgba(0,0,0,0.5),
+    0 5px 18px rgba(0,0,0,0.65),
+    0 0 25px rgba(245,166,35,0.65);
+}
+
+/* ── Board Content ─────────────────────────────────────────── */
+.board-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.9));
+}
+
+.board-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.board-label-line {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.38rem;
+  color: #1a0800;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1.5;
+  text-shadow: 0 1px 0 rgba(255,180,60,0.35);
+  white-space: nowrap;
+}
+
+.nav-board--active .board-label-line,
+.nav-link:hover    .board-label-line {
+  color: #0d0400;
+  text-shadow: 0 1px 0 rgba(255,210,80,0.5);
+}
+
+/* Active indicator dot */
+.board-active-dot {
+  width: 5px; height: 5px;
+  background: #f5a623;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #f5a623, 0 0 14px rgba(245,166,35,0.5);
+  animation: pulse-gold 1.8s ease-in-out infinite;
+  margin-top: 2px;
+}
+
+/* ── Mobile Toggle ─────────────────────────────────────────── */
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(30,10,0,0.85);
+  border: 2px solid #c47c0a;
+  border-radius: 7px;
+  padding: 10px 11px;
+  cursor: pointer;
+  pointer-events: auto;
+  margin: 10px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.mobile-toggle:hover {
+  border-color: #ffd166;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.7), 0 0 18px rgba(245,166,35,0.4);
+}
+.hamburger-line {
+  display: block;
+  width: 20px; height: 2.5px;
+  background: #ffd166;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* ── Drawer ────────────────────────────────────────────────── */
+.drawer-overlay {
+  position: fixed; inset: 0; z-index: 1050;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+}
+.mobile-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1100;
+  width: min(290px, 85vw);
+  background: linear-gradient(180deg, #1a0900 0%, #0d0400 100%);
+  border-left: 2px solid #c47c0a;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem;
+  border-bottom: 1px solid rgba(197,124,10,0.25);
+}
+.drawer-brand {
+  font-family: 'Lilita One', 'Press Start 2P', cursive;
+  font-size: 0.85rem; color: #ffd166;
+  text-shadow: 0 0 10px rgba(245,166,35,0.5);
+}
+.drawer-close {
+  background: none; border: none; color: #c9a96e;
+  font-size: 1.1rem; cursor: pointer;
+  transition: color 0.2s;
+}
+.drawer-close:hover { color: #ffd166; }
+.drawer-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1.2rem;
+  text-decoration: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem; letter-spacing: 0.05em;
+  color: #c9a96e;
+  border-bottom: 1px solid rgba(197,124,10,0.1);
+  transition: all 0.2s;
+}
+.drawer-item:hover, .drawer-item--active {
+  background: rgba(197,124,10,0.12); color: #ffd166;
+  border-left: 3px solid #f5a623;
+  padding-left: calc(1.2rem - 3px);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .navbar__boards { display: none; }
+  .mobile-toggle  { display: flex; }
+  .navbar { justify-content: flex-end; padding: 0.5rem 1rem; }
+}
+@media (max-width: 480px) {
+  .nav-board { min-width: 72px; padding: 6px 9px 8px; }
+  .board-label-line { font-size: 0.32rem; }
+}

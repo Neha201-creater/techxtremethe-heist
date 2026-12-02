@@ -1,0 +1,521 @@
+/* ================================================================
+   HOME.CSS — TECHXTREAME | THE HEIST
+   Pixel-perfect match to reference image
+================================================================ */
+
+/* ── Root ───────────────────────────────────────────────────── */
+.home-root {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0a0300;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LAYER 1 — BACKGROUND IMAGE (completely separate from UI)
+════════════════════════════════════════════════════════════ */
+.hero-bg-wrap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* The user's provided Town Hall background */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/townhall_bg.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vignette: dark top bar (behind nav) + dark bottom fade (behind countdown) */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(3, 1, 0, 0.78)  0%,
+      rgba(3, 1, 0, 0.0)   16%,
+      rgba(3, 1, 0, 0.0)   50%,
+      rgba(3, 1, 0, 0.45)  72%,
+      rgba(3, 1, 0, 0.88) 100%
+    );
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LAYER 2 — HERO UI
+════════════════════════════════════════════════════════════ */
+.hero-ui {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 95px 1rem 10px;
+  pointer-events: none;
+}
+.hero-ui > * { pointer-events: auto; }
+
+/* ════════════════════════════════════════════════════════════
+   LOGO BLOCK — matches the TECHXTREAME stone-block typography
+════════════════════════════════════════════════════════════ */
+.logo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+
+/*
+  STONE BLOCK 3D TEXT — Lilita One font with heavy CSS extrusion
+  Matches the chunky gray-brown stone look in the reference image exactly.
+  -webkit-text-stroke gives the dark outline
+  Stacked text-shadows create the 3D extrusion depth
+*/
+.logo-stone {
+  font-family: 'Lilita One', 'Boogaloo', cursive;
+  font-size: clamp(2.4rem, 8.5vw, 7.2rem);
+  font-weight: 400; /* Lilita One is already ultra-bold */
+  letter-spacing: 0.01em;
+  line-height: 1;
+
+  /* Stone color — matching the gray-brown stone in the image */
+  color: #d4c4a0;
+
+  /* Thick black outline — the defining trait of CoC-style text */
+  -webkit-text-stroke: 3px #0a0400;
+
+  /* 3D stone extrusion — stack of shadows builds the depth */
+  text-shadow:
+    /* Bright top-left highlight (stone catching light) */
+    -1px -1px 0 rgba(255,230,180,0.5),
+    /* Right-bottom extrusion layers */
+     2px  2px 0 #8a7250,
+     3px  3px 0 #7a6240,
+     4px  4px 0 #6a5230,
+     5px  5px 0 #5a4220,
+     6px  6px 0 #4a3210,
+     7px  7px 0 #3a2208,
+     8px  8px 0 #2a1402,
+    /* Final deep shadow */
+     9px  9px 10px rgba(0,0,0,0.9),
+    /* Warm ambient glow from the sunset */
+     0    0   40px rgba(255,160,40,0.18),
+     0    0   80px rgba(220,120,0,0.08);
+
+  user-select: none;
+}
+
+/* Shield T emblem beside logo */
+.shield-svg {
+  width: clamp(55px, 7.5vw, 100px);
+  height: auto;
+  flex-shrink: 0;
+  margin-top: 2px;
+  filter:
+    drop-shadow(2px 4px 8px rgba(0,0,0,0.9))
+    drop-shadow(0 0 24px rgba(139,92,246,0.55));
+  animation: float 3.5s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ACTIONS BLOCK — Register, Deadline, PS, Login
+════════════════════════════════════════════════════════════ */
+.actions-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── PILL BUTTON — REGISTER NOW (green, wide capsule shape) ── */
+.btn-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 50px; /* pill / capsule shape */
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+}
+
+/* Shimmer sweep */
+.btn-pill__shine {
+  position: absolute;
+  top: 0; left: -120%;
+  width: 100%; height: 100%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+  transition: left 0.4s ease;
+  pointer-events: none;
+}
+.btn-pill:hover .btn-pill__shine { left: 120%; }
+
+.btn-pill__text {
+  font-family: 'Boogaloo', 'Lilita One', cursive;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 1px rgba(0,0,0,0.4);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5), 1px 1px 0 rgba(0,0,0,0.3);
+  position: relative; z-index: 1;
+}
+
+/* Green pill */
+.btn-pill--green {
+  background: linear-gradient(180deg,
+    #72f084 0%,
+    #35d64e 18%,
+    #22c55e 45%,
+    #16a34a 72%,
+    #0d7a37 100%
+  );
+  box-shadow:
+    inset 0  3px 0 rgba(255,255,255,0.45),
+    inset 0 -3px 0 rgba(0,0,0,0.3),
+    0 7px 0 #064e1e,
+    0 9px 0 rgba(0,0,0,0.5),
+    0 0 30px rgba(34,197,94,0.35),
+    0 12px 28px rgba(0,0,0,0.6);
+  border: 3px solid #15803d;
+}
+.btn-pill--green:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0  3px 0 rgba(255,255,255,0.5),
+    inset 0 -3px 0 rgba(0,0,0,0.3),
+    0 10px 0 #064e1e,
+    0 12px 0 rgba(0,0,0,0.5),
+    0 0 45px rgba(34,197,94,0.55),
+    0 16px 36px rgba(0,0,0,0.7);
+}
+.btn-pill--green:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #064e1e, 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* ── RECT BUTTON — View PS / Login (rectangular) ─────────── */
+.btn-rect {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+}
+
+.btn-rect__shine {
+  position: absolute;
+  top: 0; left: -120%;
+  width: 100%; height: 100%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+  transition: left 0.4s ease;
+  pointer-events: none;
+}
+.btn-rect:hover .btn-rect__shine { left: 120%; }
+
+.btn-rect__text {
+  font-family: 'Boogaloo', 'Lilita One', cursive;
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 0.8px rgba(0,0,0,0.35);
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  position: relative; z-index: 1;
+}
+
+/* Blue */
+.btn-rect--blue {
+  background: linear-gradient(180deg,
+    #93c5fd 0%,
+    #60a5fa 15%,
+    #3b82f6 40%,
+    #2563eb 70%,
+    #1a4fc8 100%
+  );
+  box-shadow:
+    inset 0  3px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 7px 0 #1e3a8a,
+    0 9px 0 rgba(0,0,0,0.5),
+    0 12px 24px rgba(0,0,0,0.6);
+  border: 2.5px solid #2563eb;
+}
+.btn-rect--blue:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,0.45),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 10px 0 #1e3a8a,
+    0 0 36px rgba(59,130,246,0.5),
+    0 16px 32px rgba(0,0,0,0.7);
+}
+.btn-rect--blue:active { transform: translateY(5px); box-shadow: 0 2px 0 #1e3a8a; }
+
+/* Red */
+.btn-rect--red {
+  background: linear-gradient(180deg,
+    #fca5a5 0%,
+    #f87171 12%,
+    #ef4444 40%,
+    #dc2626 70%,
+    #9f1414 100%
+  );
+  box-shadow:
+    inset 0  3px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 7px 0 #450a0a,
+    0 9px 0 rgba(0,0,0,0.5),
+    0 12px 24px rgba(0,0,0,0.6);
+  border: 2.5px solid #b91c1c;
+}
+.btn-rect--red:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,0.45),
+    inset 0 -2px 0 rgba(0,0,0,0.3),
+    0 10px 0 #450a0a,
+    0 0 36px rgba(239,68,68,0.5),
+    0 16px 32px rgba(0,0,0,0.7);
+}
+.btn-rect--red:active { transform: translateY(5px); box-shadow: 0 2px 0 #450a0a; }
+
+/* ── Deadline text ─────────────────────────────────────────── */
+.deadline-txt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.42rem, 1.1vw, 0.65rem);
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  text-shadow:
+    0 1px 4px rgba(0,0,0,0.9),
+    0 0 12px rgba(245,166,35,0.5);
+  text-align: center;
+  margin: 0;
+  padding: 2px 0;
+}
+.deadline-txt strong { color: #ffd166; font-style: normal; }
+
+/* ════════════════════════════════════════════════════════════
+   COUNTDOWN PANELS — dark charcoal exactly as in reference image
+════════════════════════════════════════════════════════════ */
+.countdown-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* Panel */
+.cd-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 94px;
+
+  background: linear-gradient(180deg,
+    #242430 0%,
+    #1a1a24 40%,
+    #131318 100%
+  );
+  border: 2.5px solid #c47c0a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    inset 0  1px 0 rgba(255,210,80,0.08),
+    inset 0 -2px 8px rgba(0,0,0,0.6),
+    0 6px 0 rgba(0,0,0,0.6),
+    0 8px 24px rgba(0,0,0,0.75),
+    0 0 20px rgba(197,124,10,0.12);
+  animation: borderGlow 4s ease-in-out infinite;
+}
+
+/* Green seconds panel */
+.cd-panel--sec {
+  border-color: #16a34a;
+  box-shadow:
+    inset 0  1px 0 rgba(74,222,128,0.1),
+    inset 0 -2px 8px rgba(0,0,0,0.6),
+    0 6px 0 rgba(0,0,0,0.6),
+    0 8px 24px rgba(0,0,0,0.75),
+    0 0 24px rgba(22,163,74,0.3);
+}
+
+/* Number */
+.cd-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 14px 14px 8px;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.25),
+    2px 2px 0 rgba(0,0,0,0.9);
+}
+
+/* Green seconds number */
+.cd-num--green {
+  color: #4ade80;
+  text-shadow:
+    0 0 20px rgba(74,222,128,0.85),
+    0 0 45px rgba(34,197,94,0.4),
+    2px 2px 0 rgba(0,0,0,0.9);
+}
+
+/* Thin separator line between number and label */
+.cd-sep-line {
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(197,124,10,0.6),
+    rgba(245,180,60,0.9),
+    rgba(197,124,10,0.6),
+    transparent
+  );
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+.cd-panel--sec .cd-sep-line {
+  background: linear-gradient(90deg,
+    transparent, rgba(22,163,74,0.5),
+    rgba(74,222,128,0.9),
+    rgba(22,163,74,0.5), transparent
+  );
+}
+
+/* Label */
+.cd-lbl {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  color: rgba(201,164,110,0.9);
+  letter-spacing: 0.08em;
+  padding: 6px 0 10px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.cd-expired {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  color: #ffd166;
+  text-shadow: 0 0 24px rgba(245,166,35,0.9);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════════════════════
+   BELOW-FOLD SECTIONS
+════════════════════════════════════════════════════════════ */
+.below-hero {
+  position: relative; z-index: 2;
+  padding: 5rem 0;
+  background: linear-gradient(180deg,
+    rgba(10,3,0,0)   0%,
+    rgba(10,3,0,1)   7%,
+    rgba(10,3,0,1) 100%
+  );
+}
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.about-card        { padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; cursor: default; }
+.about-card__icon  { font-size: 2.5rem; filter: drop-shadow(0 0 8px rgba(245,166,35,0.4)); }
+.about-card__title { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--color-gold-light); letter-spacing: 0.1em; }
+.about-card__desc  { font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--color-text-dim); line-height: 1.6; }
+
+.stats-band { position: relative; z-index: 2; padding: 3rem 0; border-top: 1px solid rgba(245,166,35,0.1); border-bottom: 1px solid rgba(245,166,35,0.1); background: rgba(0,0,0,0.3); }
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+.stat-item  { text-align: center; padding: 1.5rem; }
+.stat-value { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.6rem,4vw,2.8rem); font-weight: 900; }
+.stat-label { font-family: 'Press Start 2P', monospace; font-size: 0.45rem; color: var(--color-text-muted); letter-spacing: 0.1em; margin-top: 0.4rem; }
+
+.cta-section { position: relative; z-index: 2; padding: 5rem 0; }
+.cta-inner   { text-align: center; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.cta-title   { font-family: 'Cinzel Decorative', serif; font-size: clamp(1.3rem,3.5vw,2.2rem); color: var(--color-gold-light); text-shadow: 0 0 30px rgba(245,166,35,0.4); }
+.cta-desc    { font-family: 'Inter', sans-serif; color: var(--color-text-dim); font-size: 1rem; line-height: 1.7; }
+.cta-desc strong { color: var(--color-gold-light); }
+.cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.cta-pill    { width: 220px; }
+.cta-rect    { width: 220px; }
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .about-cards { grid-template-columns: 1fr 1fr; }
+  .stats-grid  { grid-template-columns: repeat(2,1fr); }
+}
+
+@media (max-width: 768px) {
+  .hero-ui { gap: 0.85rem; padding: 85px 1rem 10px; }
+  .logo-stone { font-size: clamp(2rem, 10vw, 4rem); -webkit-text-stroke: 2px #0a0400; }
+  .shield-svg { width: clamp(50px, 9vw, 80px); }
+  .actions-block { max-width: 340px; }
+  .cd-panel { min-width: 76px; }
+  .cd-num { font-size: 1.6rem; padding: 10px 10px 6px; }
+}
+
+@media (max-width: 540px) {
+  .about-cards { grid-template-columns: 1fr; }
+  .stats-grid  { grid-template-columns: repeat(2,1fr); }
+  /* 2×2 countdown grid on mobile as required */
+  .countdown-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    max-width: 280px;
+  }
+  .cd-panel { min-width: 0; width: 100%; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .cta-pill, .cta-rect { width: 90%; }
+}
+
+@media (max-width: 380px) {
+  .logo-stone { font-size: 1.75rem; }
+  .shield-svg { width: 46px; }
+  .cd-num     { font-size: 1.4rem; }
+  .btn-pill, .btn-rect { padding: 11px 18px; }
+}

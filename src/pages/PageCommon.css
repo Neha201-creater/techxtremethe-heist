@@ -1,0 +1,897 @@
+/* ================================================================
+   PAGE COMMON STYLES — TECHXTREAME
+   Shared styles for all inner pages
+================================================================ */
+
+/* ── Page Badge ─────────────────────────────────────────────── */
+.page-badge {
+  display: inline-block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: var(--color-gold-dark);
+  background: rgba(245, 166, 35, 0.08);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-radius: 20px;
+  padding: 6px 16px;
+  margin-bottom: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCHEDULE PAGE
+═══════════════════════════════════════════════════════════ */
+.schedule-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-bottom: 4rem;
+}
+
+.schedule-day { }
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.day-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  background: linear-gradient(135deg, var(--color-purple), var(--color-purple-mid));
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.day-date {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--color-gold-light);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(245, 166, 35, 0.2);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.65rem;
+  top: 1.2rem;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+  flex-shrink: 0;
+}
+
+.timeline-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.timeline-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.timeline-time {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.timeline-tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 3px 10px;
+  letter-spacing: 0.08em;
+}
+
+.timeline-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-dim);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPONSORS PAGE
+═══════════════════════════════════════════════════════════ */
+.sponsors-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+.sponsor-tier { }
+
+.tier-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+}
+
+.sponsor-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.sponsor-grid-large  { grid-template-columns: repeat(2, 1fr); }
+.sponsor-grid-medium { grid-template-columns: repeat(3, 1fr); }
+.sponsor-grid-small  { grid-template-columns: repeat(4, 1fr); }
+
+.sponsor-logo-box {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 2px solid;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.sponsor-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.sponsor-icon   { font-size: 1.8rem; }
+.sponsor-name   { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.sponsor-coming { font-family: 'Press Start 2P', monospace; font-size: 0.38rem; opacity: 0.5; letter-spacing: 0.1em; }
+
+.sponsor-cta {
+  margin: 2rem 0 3rem;
+  padding: 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sponsor-cta-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--color-gold-light);
+}
+
+.sponsor-cta-desc {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-dim);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.sponsor-cta-btn {
+  padding: 12px 28px;
+  border-radius: 6px;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #ffd166 0%, #f5a623 40%, #c47c0a 80%, #8b5e1a 100%);
+  color: #1a0a00;
+  border: 2px solid #c47c0a;
+  box-shadow: 0 6px 0 #8b5e1a, 0 8px 20px rgba(0,0,0,0.5);
+  font-weight: 700;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #8b5e1a, 0 12px 30px rgba(245,166,35,0.4);
+}
+.btn-gold:active { transform: translateY(4px); box-shadow: 0 2px 0 #8b5e1a; }
+
+/* ═══════════════════════════════════════════════════════════
+   PROBLEM STATEMENT PAGE
+═══════════════════════════════════════════════════════════ */
+.ps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding-bottom: 4rem;
+}
+
+.ps-card {
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.ps-card-expanded {
+  border-color: var(--color-gold-light);
+}
+
+.ps-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.ps-left {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.ps-id {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--color-gold-dark);
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.2);
+  border-radius: 4px;
+  padding: 6px 8px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.ps-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.ps-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ps-category {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.38rem;
+  color: var(--color-purple-light);
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168,85,247,0.3);
+  border-radius: 10px;
+  padding: 3px 10px;
+}
+
+.ps-difficulty {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.38rem;
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 3px 10px;
+}
+
+.ps-body {
+  overflow: hidden;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245,166,35,0.1);
+}
+
+.ps-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.ps-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59,130,246,0.3);
+  color: var(--color-blue);
+  border-radius: 10px;
+  padding: 3px 10px;
+}
+
+.ps-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ps-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ PAGE
+═══════════════════════════════════════════════════════════ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 2rem;
+}
+
+.faq-item {
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.faq-question:hover {
+  background: rgba(245,166,35,0.05);
+}
+
+.faq-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--color-gold-dark);
+  min-width: 2rem;
+}
+
+.faq-q-text {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.faq-answer {
+  overflow: hidden;
+  padding: 0 1.5rem;
+}
+
+.faq-answer p {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+  line-height: 1.7;
+  padding: 0 0 1.25rem 2.5rem;
+}
+
+.faq-footer {
+  margin: 1rem 0 3rem;
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.faq-footer p {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+}
+
+.faq-email {
+  font-family: 'Cinzel', serif;
+  color: var(--color-gold-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.faq-email:hover {
+  color: var(--color-gold);
+  text-shadow: 0 0 10px rgba(245,166,35,0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════════════════════ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.contact-info-card, .contact-form-card {
+  padding: 2rem;
+}
+
+.contact-info-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.ci-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.ci-value {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ci-value:hover { color: var(--color-gold-light); }
+
+.ci-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.1rem;
+}
+
+.contact-org-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-gold-dark);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(245,166,35,0.15);
+  padding-bottom: 0.5rem;
+}
+
+.organizer-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.org-avatar {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--color-purple), var(--color-gold-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.org-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.org-role {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.38rem;
+  color: var(--color-gold-dark);
+  margin: 0.2rem 0;
+  letter-spacing: 0.05em;
+}
+
+.org-contact {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.org-contact:hover { color: var(--color-gold-light); }
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-link {
+  width: 38px; height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245,166,35,0.08);
+  border: 1px solid rgba(245,166,35,0.2);
+  border-radius: 8px;
+  color: var(--color-text-dim);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: rgba(245,166,35,0.15);
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(245,166,35,0.2);
+}
+
+/* ── Contact Form ───────────────────────────────────────────── */
+.form-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.contact-form, .auth-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.42rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.form-input {
+  background: rgba(0,0,0,0.4);
+  border: 1.5px solid rgba(245,166,35,0.2);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  width: 100%;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.1);
+}
+
+.form-input::placeholder { color: var(--color-text-muted); }
+
+.form-input-error {
+  border-color: var(--color-red) !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+}
+
+.form-textarea { resize: vertical; min-height: 100px; }
+
+.form-select {
+  cursor: pointer;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M6 8L0 0h12z' fill='%23f5a623'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+.form-select option { background: #1a0a00; color: var(--color-text); }
+
+.form-error {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: var(--color-red);
+}
+
+.form-btn {
+  border-radius: 6px;
+  font-size: 0.85rem;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* ── Input with icon ────────────────────────────────────────── */
+.input-wrap {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%; transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.input-padded { padding-left: 38px; }
+.input-padded-right { padding-right: 42px; }
+
+.pass-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%; transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.pass-toggle:hover { color: var(--color-gold-light); }
+
+/* ── Form Success ───────────────────────────────────────────── */
+.form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.form-success-icon { font-size: 3rem; }
+
+.form-success h3, .form-success-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: var(--color-gold-light);
+}
+
+.form-success p, .form-success-desc {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form-success p strong, .form-success-desc strong {
+  color: var(--color-gold-light);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AUTH PAGES (LOGIN & REGISTER)
+═══════════════════════════════════════════════════════════ */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.auth-card {
+  padding: 2.5rem;
+  margin: 2rem auto;
+}
+
+.success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3rem;
+}
+
+.auth-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-event-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: var(--color-gold-light);
+  text-shadow: 0 0 20px rgba(245,166,35,0.4);
+  letter-spacing: 0.08em;
+}
+
+.auth-event-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  color: var(--color-purple-light);
+  letter-spacing: 0.25em;
+}
+
+.auth-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-gold-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: -0.25rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+  cursor: pointer;
+}
+
+.auth-link {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--color-gold-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.auth-link:hover { color: var(--color-gold-light); }
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid rgba(245,166,35,0.1);
+  padding-top: 1.25rem;
+}
+
+/* ── Multi-step Registration ────────────────────────────────── */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.step-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3rem;
+  height: 2px;
+  background: rgba(245,166,35,0.2);
+}
+
+.step-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(245,166,35,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: var(--color-text-muted);
+  transition: all 0.3s;
+  background: var(--color-bg-dark);
+  position: relative;
+  z-index: 1;
+}
+
+.step-dot-active {
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-light);
+  background: rgba(245,166,35,0.1);
+  box-shadow: 0 0 10px rgba(245,166,35,0.3);
+}
+
+.step-labels {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 1.5rem;
+}
+
+.step-labels span {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.38rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.step-label-active { color: var(--color-gold-dark) !important; }
+
+.reg-ref {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--color-green);
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 8px;
+  padding: 8px 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .ps-grid { grid-template-columns: 1fr; }
+  .sponsor-grid-small  { grid-template-columns: repeat(2, 1fr); }
+  .sponsor-grid-medium { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row     { grid-template-columns: 1fr; }
+  .sponsor-grid-large  { grid-template-columns: 1fr; }
+  .sponsor-grid-medium { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .auth-card    { padding: 1.5rem; }
+  .contact-info-card, .contact-form-card { padding: 1.25rem; }
+  .faq-q-text   { font-size: 0.85rem; }
+  .sponsor-grid-small { grid-template-columns: 1fr 1fr; }
+}
